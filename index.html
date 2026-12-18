@@ -310,17 +310,17 @@
     <section id="publications" aria-labelledby="pub-h">
       <h2 class="lbl" id="pub-h">Selected publications</h2>
       <ul class="pubs">
-        <li>Gürpinar, T. (2023). Blockchain-Technologie im Supply Chain Management unter Berücksichtigung wirtschaftlicher Potenziale. <span class="venue">Doctoral dissertation, Praxiswissen.</span><a class="feat" href="https://www.amazon.de/dp/3869751827">Book</a></li>
-        <li>Pennekamp, J., Matzutt, R., Klinkmüller, C., … Gürpinar, T., … Wehrle, K. (2024). An Interdisciplinary Survey on Information Flows in Supply Chains. <span class="venue">ACM Computing Surveys.</span></li>
+        <li>Gürpinar, T., &amp; Gulum, M. A. (2026). Towards Verifiable Accountability for Autonomous AI Agents via Cryptographic Decision Anchoring. <span class="venue">Frontiers in Blockchain, 9.</span></li>
+        <li>Gürpinar, T., Grünewald, A., Hausmann, M., &amp; Wappner, T. (2026). Can Blockchain Advance Digital Social Responsibility in Enterprise Ecosystems? <span class="venue">Human Behavior and Emerging Technologies (forthcoming).</span></li>
+        <li>Gürpinar, T. (2026). Blockchain, permissionless / permissioned. <span class="venue">Elgar Encyclopedia of Cryptocurrencies, Blockchain and DLT. Edward Elgar.</span></li>
         <li>Gürpinar, T., Henke, M., &amp; Düdder, B. (2025). A Framework for the Profitable Integration of Distributed Ledger Technologies in Enterprise Networks. <span class="venue">Ledger, 10.</span></li>
         <li>Gürpinar, T. (2025). Towards Web 4.0: Frameworks for Autonomous AI Agents and Decentralized Enterprise Coordination. <span class="venue">Frontiers in Blockchain, 8.</span></li>
         <li>Gürpinar, T., &amp; Gulum, M. A. (2025). Building Resilient and Sustainable Supply Chains: A Distributed Ledger-Based Learning Feedback Loop. <span class="venue">Sustainability, 17(20).</span></li>
         <li>Gürpinar, T., Gulum, M. A., &amp; Martinelli, M. (2025). From Cryptocurrencies to Collaborative Risk Management: A Review of Decentralized AI Approaches. <span class="venue">FinTech, 4(4).</span></li>
-        <li>Gürpinar, T., Grünewald, A., Hausmann, M., &amp; Wappner, T. (2026). Can Blockchain Advance Digital Social Responsibility in Enterprise Ecosystems? <span class="venue">Human Behavior and Emerging Technologies (forthcoming).</span></li>
-        <li>Gürpinar, T. (2026). Blockchain, permissionless / permissioned. <span class="venue">Elgar Encyclopedia of Cryptocurrencies, Blockchain and DLT. Edward Elgar.</span></li>
-        <li>Grünewald, A., Gürpinar, T., Culotta, C., &amp; Guderian, A. (2024). Taxonomy for Blockchain-Based Business Models in Enterprise Networks. <span class="venue">Information Systems and e-Business Management.</span></li>
         <li>De la Roche, M., Yarger, M., Vasiliu-Feltes, I., &amp; Gürpinar, T. (2025). Blockchain as an Enabler of Trusted AI. <span class="venue">INATBA Report.</span></li>
         <li>Gürpinar, T., &amp; Pogge, T. (2025). Towards a Framework to Assess Blockchain and AI Applications Addressing Global Justice. <span class="venue">Blockchain &amp; Cryptocurrency Conference.</span></li>
+        <li>Pennekamp, J., Matzutt, R., Klinkmüller, C., … Gürpinar, T., … Wehrle, K. (2024). An Interdisciplinary Survey on Information Flows in Supply Chains. <span class="venue">ACM Computing Surveys.</span></li>
+        <li>Grünewald, A., Gürpinar, T., Culotta, C., &amp; Guderian, A. (2024). Taxonomy for Blockchain-Based Business Models in Enterprise Networks. <span class="venue">Information Systems and e-Business Management.</span></li>
       </ul>
       <p style="font-size:.95rem;"><a href="https://scholar.google.de/citations?user=X8cXe3YAAAAJ">See the full list of 60+ publications on Google Scholar →</a></p>
     </section>
@@ -341,8 +341,8 @@
         <li><strong>University of Latvia, Riga</strong> Information Technology-based Regulation — MA, guest lecturer (2024)</li>
         <li><strong>Tongji University, Shanghai</strong> Innovation in Supply Chain Management — BA, coordinator (2021–2023)</li>
         <li><strong>TU Dortmund University, Germany</strong> Enterprise Logistics &amp; Supply Chain Management · Blockchain Lab · Procurement &amp; Supply Management · Supply Chain Simulation · IT-Systems in Logistics — MA/BA (2018–2022)</li>
-        <li><strong>University of Oulu, Finland</strong> Blockchain in Supply Chain Management — MA, guest lecturer (2021)</li>
         <li><strong>WIHOGA Business School, Dortmund</strong> Cryptocurrencies, NFTs &amp; Blockchain Technology — BA, guest lecturer (2022)</li>
+        <li><strong>University of Oulu, Finland</strong> Blockchain in Supply Chain Management — MA, guest lecturer (2021)</li>
       </ul>
     </section>
 
@@ -472,7 +472,12 @@
 
 <script>
 // No sideways scrolling: ignore trackpad swipes that are mostly horizontal
-addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();}},{passive:false});
+addEventListener('wheel',function(e){
+  if(e.ctrlKey||!e.deltaX)return;
+  if(e.target.closest&&e.target.closest('.chat-msgs'))return;
+  e.preventDefault();
+  if(e.deltaY)window.scrollBy({top:e.deltaY,left:0,behavior:'instant'});
+},{passive:false});
 </script>
 </body>
 </html>
