@@ -388,7 +388,7 @@
   .chat-head p{margin:.12rem 0 0;font-size:.74rem;color:var(--slate);}
   .chat-close{background:none;border:0;cursor:pointer;color:var(--slate);font-size:1.3rem;line-height:1;padding:0 .2rem;}
   .chat-close:hover{color:var(--c-ink);}
-  .chat-msgs{flex:1;overflow-y:auto;padding:.4rem 1rem 1rem;display:flex;flex-direction:column;gap:.6rem;scroll-behavior:smooth;}
+  .chat-msgs{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:.4rem 1rem 1rem;display:flex;flex-direction:column;gap:.6rem;scroll-behavior:smooth;}
   .msg{max-width:88%;font-size:.88rem;line-height:1.5;word-break:break-word;}
   .msg.typing{color:var(--slate);font-style:italic;}
   .chat-foot{display:flex;gap:.5rem;padding:.7rem .9rem;border-top:1px solid var(--c-line);}
@@ -474,9 +474,9 @@
 // No sideways scrolling: ignore trackpad swipes that are mostly horizontal
 addEventListener('wheel',function(e){
   if(e.ctrlKey||!e.deltaX)return;
-  if(e.target.closest&&e.target.closest('.chat-msgs'))return;
   e.preventDefault();
-  if(e.deltaY)window.scrollBy({top:e.deltaY,left:0,behavior:'instant'});
+  var m=e.target.closest&&e.target.closest('.chat-msgs');
+  if(e.deltaY){(m||window).scrollBy({top:e.deltaY,left:0,behavior:'instant'});}
 },{passive:false});
 </script>
 </body>
