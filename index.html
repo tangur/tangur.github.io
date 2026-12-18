@@ -20,8 +20,8 @@
     --wrap:940px;
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;overflow-x:clip;overscroll-behavior:none;}
-  body{overflow-x:clip;overscroll-behavior:none;margin:0;font-family:var(--sans);color:var(--ink);background-color:var(--paper);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;}
+  html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip;overscroll-behavior:none;}
+  body{overscroll-behavior:none;margin:0;font-family:var(--sans);color:var(--ink);background-color:var(--paper);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;}
   ::selection{background:#d9dcdf;}
   .skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:6px;z-index:100;}
   .skip:focus{left:1rem;top:1rem;}
@@ -470,5 +470,9 @@
 </script>
 <!-- ===== END CHAT WIDGET ===== -->
 
+<script>
+// No sideways scrolling: ignore trackpad swipes that are mostly horizontal
+addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();}},{passive:false});
+</script>
 </body>
 </html>
