@@ -149,6 +149,13 @@
 .strip .cap b{display:block;font-family:var(--mono);font-weight:400;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#d9b89c;margin-bottom:.15rem;}
 .strip li.on .cap{opacity:1;transform:none;}
 @media (max-width:640px){.strip{height:170px;}.strip li.on{flex:4.5;}.strip .cap{font-size:.74rem;white-space:normal;}}
+
+.strip button::before{content:"";position:absolute;inset:-24px;background:var(--src) center/cover no-repeat;filter:blur(22px) grayscale(1) brightness(.55);transition:filter .55s ease;}
+.strip li.lit button::before{filter:blur(22px) grayscale(.15) brightness(.62);}
+.strip img{position:relative;margin:0 auto;transition:filter .55s ease,transform .8s ease,width .55s cubic-bezier(.2,.7,.2,1);}
+.strip li.zoom.on img{width:var(--zw,100%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);}
+.strip .cap{z-index:1;}
+@media (max-width:640px){.strip li.zoom.on img{width:100%;-webkit-mask-image:none;mask-image:none;}}
 @media (prefers-reduced-motion:reduce){.strip li,.strip img,.strip .cap{transition:none;}}
 </style>
 </head>
@@ -364,9 +371,9 @@
     <section id="talks" aria-labelledby="talks-h">
       <h2 class="lbl" id="talks-h">Talks &amp; events</h2>
       <ul class="strip">
-        <li class="on"><button type="button" aria-pressed="true" aria-label="Panel discussion, INATBA Academic R&amp;D Forum, Darmstadt"><img src="assets/moments/inatba.jpg" alt="Tan Gürpinar moderating a panel on stage at the INATBA Blockchain Horizons forum" style="object-position:72% 88%" loading="lazy"><span class="cap"><b>Panel Discussion</b>INATBA Academic R&amp;D Forum · Darmstadt</span></button></li>
+        <li class="on zoom"><button type="button" style="--src:url(assets/moments/inatba.jpg);--zw:64%" aria-pressed="true" aria-label="Panel discussion, INATBA Academic R&amp;D Forum, Darmstadt"><img src="assets/moments/inatba.jpg" alt="Tan Gürpinar moderating a panel on stage at the INATBA Blockchain Horizons forum" style="object-position:72% 88%" loading="lazy"><span class="cap"><b>Panel Discussion</b>INATBA Academic R&amp;D Forum · Darmstadt</span></button></li>
         <li><button type="button" aria-pressed="false" aria-label="Panel discussion, G.A.M.E. Forum, Digital Assets, New York City"><img src="assets/moments/game-forum.jpg" alt="Tan Gürpinar at the podium moderating a panel at the G.A.M.E. Forum" style="object-position:18% 30%" loading="lazy"><span class="cap"><b>Panel Discussion</b>G.A.M.E. Forum · Digital Assets · New York City</span></button></li>
-        <li><button type="button" aria-pressed="false" aria-label="Executive education, Quinnipiac Lifelong Learning, Blockchain Technology, Hamden"><img src="assets/moments/lifelong-learning.jpg" alt="Tan Gürpinar speaking to a group of professionals" style="object-position:66% 6%" loading="lazy"><span class="cap"><b>Executive Education</b>Quinnipiac Lifelong Learning · Blockchain Technology · Hamden</span></button></li>
+        <li class="zoom"><button type="button" style="--src:url(assets/moments/lifelong-learning.jpg);--zw:74%" aria-pressed="false" aria-label="Executive education, Quinnipiac Lifelong Learning, Blockchain Technology, Hamden"><img src="assets/moments/lifelong-learning.jpg" alt="Tan Gürpinar speaking to a group of professionals" style="object-position:66% 6%" loading="lazy"><span class="cap"><b>Executive Education</b>Quinnipiac Lifelong Learning · Blockchain Technology · Hamden</span></button></li>
       </ul>
     </section>
 
