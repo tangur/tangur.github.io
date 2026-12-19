@@ -173,6 +173,7 @@
 .sug-msg{font-size:.85rem;color:var(--accent);margin:.35rem 0 0 1.1rem;min-height:0;}
 .sug-msg:empty{display:none;}
 .sug-list{list-style:none;margin:.9rem 0 0;padding:.9rem 0 0;border-top:1px solid var(--line);display:grid;gap:.4rem;}
+.sug-list[hidden],.sug-places[hidden]{display:none;}
 .sug-list li{font-size:.93rem;color:var(--charcoal);}
 .sug-list li .who{color:var(--slate);font-size:.85rem;}
 .sug-places{font-size:.88rem;color:var(--slate);margin:.9rem 0 0;padding-top:.9rem;border-top:1px solid var(--line);}
@@ -351,6 +352,21 @@
           </div>
         </article>
       </div>
+      <div class="suggest" data-kind="research">
+        <div class="sug-head"><span class="sug-ico" aria-hidden="true"><i class="fa-regular fa-lightbulb"></i></span><div><p class="sug-kicker">Your turn</p><h3>What should I research next?</h3></div></div>
+        <form class="sug-form" autocomplete="off" novalidate>
+          <div class="sug-bar">
+            <input class="f-text" name="text" maxlength="200" placeholder="e.g. How can we hold AI agents accountable?" aria-label="Your suggestion">
+            <span class="sug-sep" aria-hidden="true"></span>
+            <input class="f-name" name="name" maxlength="40" placeholder="Your name" aria-label="Your name (optional)">
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="sug-send" type="submit" aria-label="Send suggestion"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </form>
+        <p class="sug-note">Selected suggestions appear here after review.</p>
+        <p class="sug-msg" aria-live="polite"></p>
+        <ul class="sug-list" hidden></ul>
+      </div>
     </section>
 
     <section id="publications" aria-labelledby="pub-h">
@@ -368,21 +384,6 @@
         <li>Pennekamp, J., Matzutt, R., Klinkmüller, C., … Gürpinar, T., … Wehrle, K. (2024). An Interdisciplinary Survey on Information Flows in Supply Chains. <span class="venue">ACM Computing Surveys.</span></li>
         <li>Grünewald, A., Gürpinar, T., Culotta, C., &amp; Guderian, A. (2024). Taxonomy for Blockchain-Based Business Models in Enterprise Networks. <span class="venue">Information Systems and e-Business Management.</span></li>
       </ul>
-      <div class="suggest" data-kind="research">
-        <div class="sug-head"><span class="sug-ico" aria-hidden="true"><i class="fa-regular fa-lightbulb"></i></span><div><p class="sug-kicker">Your turn</p><h3>What should I research next?</h3></div></div>
-        <form class="sug-form" autocomplete="off" novalidate>
-          <div class="sug-bar">
-            <input class="f-text" name="text" maxlength="200" placeholder="e.g. How can we hold AI agents accountable?" aria-label="Your suggestion">
-            <span class="sug-sep" aria-hidden="true"></span>
-            <input class="f-name" name="name" maxlength="40" placeholder="Your name" aria-label="Your name (optional)">
-            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="sug-send" type="submit" aria-label="Send suggestion"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-          </div>
-        </form>
-        <p class="sug-note">Selected suggestions appear here after review.</p>
-        <p class="sug-msg" aria-live="polite"></p>
-        <ul class="sug-list" hidden></ul>
-      </div>
     </section>
 
     <section id="teaching" aria-labelledby="teach-h">
