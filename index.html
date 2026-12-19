@@ -152,25 +152,32 @@
 @media (prefers-reduced-motion:reduce){.strip li,.strip img,.strip .cap{transition:none;}}
 
 /* Visitor suggestions */
-.suggest{margin-top:2.2rem;padding-top:1.5rem;border-top:1px dashed var(--line);max-width:70ch;}
-.suggest h3{font-family:var(--serif);font-weight:500;font-size:1.2rem;margin:0 0 .2rem;}
-.sug-note{font-size:.88rem;color:var(--slate);margin:0 0 .9rem;}
-.sug-form{display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;}
-.sug-form input{border:0;border-bottom:1px solid #c8cbcf;background:transparent;padding:.45rem 0;font:inherit;font-size:.95rem;color:var(--ink);border-radius:0;outline:none;min-width:0;transition:border-color .2s ease;}
-.sug-form input:focus{border-bottom-color:var(--accent);}
-.sug-form input::placeholder{color:#9a9fa5;}
-.sug-form .f-text{flex:3 1 240px;}
-.sug-form .f-name{flex:1 1 130px;}
-.sug-form button{font:inherit;font-size:.85rem;font-weight:500;color:var(--charcoal);background:transparent;border:1px solid var(--charcoal);border-radius:999px;padding:.38rem 1.05rem;cursor:pointer;transition:background .2s ease,color .2s ease;}
-.sug-form button:hover{background:var(--charcoal);color:#fff;}
-.sug-form button[disabled]{opacity:.5;cursor:default;}
+.suggest{margin-top:2.2rem;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.35rem 1.45rem 1.1rem;box-shadow:0 1px 2px rgba(26,29,33,.04),0 8px 24px -14px rgba(26,29,33,.18);transition:box-shadow .25s ease,transform .25s ease;}
+.suggest:hover,.suggest:focus-within{box-shadow:0 1px 2px rgba(26,29,33,.05),0 14px 32px -14px rgba(26,29,33,.26);transform:translateY(-1px);}
+.sug-head{display:flex;align-items:center;gap:.85rem;margin-bottom:1rem;}
+.sug-ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:1.05rem;}
+.sug-kicker{font-family:var(--mono);font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.suggest h3{font-family:var(--sans);font-weight:650;font-size:1.12rem;letter-spacing:-.01em;margin:0;color:var(--ink);}
+.sug-bar{display:flex;align-items:center;gap:.2rem;background:var(--paper);border:1px solid #d9dce0;border-radius:999px;padding:.3rem .3rem .3rem 1.1rem;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;}
+.sug-bar:focus-within{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px var(--accent-soft);}
+.sug-bar input{border:0;background:transparent;padding:.55rem 0;font:inherit;font-size:.95rem;color:var(--ink);outline:none;min-width:0;}
+.sug-bar input::placeholder{color:#8f959b;}
+.sug-bar .f-text{flex:3 1 0;}
+.sug-bar .f-name{flex:1 1 0;padding-left:.9rem;}
+.sug-sep{flex:none;width:1px;height:1.4rem;background:#d9dce0;}
+.sug-send{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:.95rem;display:grid;place-items:center;cursor:pointer;transition:background .2s ease,transform .2s ease;}
+.sug-send:hover{background:#7a4c2c;transform:translateX(2px);}
+.sug-send[disabled]{opacity:.5;cursor:default;transform:none;}
 .sug-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
-.sug-msg{font-size:.85rem;color:var(--accent);min-height:1.3em;margin:.5rem 0 0;}
-.sug-list{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.35rem;}
+.sug-note{font-size:.8rem;color:var(--slate);margin:.65rem 0 0 1.1rem;}
+.sug-msg{font-size:.85rem;color:var(--accent);margin:.35rem 0 0 1.1rem;min-height:0;}
+.sug-msg:empty{display:none;}
+.sug-list{list-style:none;margin:.9rem 0 0;padding:.9rem 0 0;border-top:1px solid var(--line);display:grid;gap:.4rem;}
 .sug-list li{font-size:.93rem;color:var(--charcoal);}
 .sug-list li .who{color:var(--slate);font-size:.85rem;}
-.sug-places{font-size:.88rem;color:var(--slate);margin:.7rem 0 0;}
-.sug-places b{font-weight:500;color:var(--charcoal);}
+.sug-places{font-size:.88rem;color:var(--slate);margin:.9rem 0 0;padding-top:.9rem;border-top:1px solid var(--line);}
+.sug-places b{font-weight:600;color:var(--charcoal);}
+@media (max-width:560px){.suggest{padding:1.1rem 1rem 1rem;}.sug-bar{flex-wrap:wrap;border-radius:16px;padding:.35rem .35rem .35rem .9rem;}.sug-bar .f-text{flex:1 1 100%;}.sug-sep{display:none;}.sug-bar .f-name{padding-left:0;border-top:1px solid #e3e5e8;}.sug-note,.sug-msg{margin-left:.2rem;}}
 .ring-pin{cursor:default;outline:none;}
 .ring-pin .ring{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.75;transition:opacity .15s ease,r .15s ease;}
 .ring-pin:hover .ring,.ring-pin:focus .ring{opacity:1;r:6.5;}
@@ -362,14 +369,17 @@
         <li>Grünewald, A., Gürpinar, T., Culotta, C., &amp; Guderian, A. (2024). Taxonomy for Blockchain-Based Business Models in Enterprise Networks. <span class="venue">Information Systems and e-Business Management.</span></li>
       </ul>
       <div class="suggest" data-kind="research">
-        <h3>What should I research next?</h3>
-        <p class="sug-note">Suggest a question. Selected visitor suggestions will appear here.</p>
+        <div class="sug-head"><span class="sug-ico" aria-hidden="true"><i class="fa-regular fa-lightbulb"></i></span><div><p class="sug-kicker">Your turn</p><h3>What should I research next?</h3></div></div>
         <form class="sug-form" autocomplete="off" novalidate>
-          <input class="f-text" name="text" maxlength="200" placeholder="Your research question" aria-label="Your research question">
-          <input class="f-name" name="name" maxlength="40" placeholder="Your name" aria-label="Your name (optional)">
-          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit">Send</button>
+          <div class="sug-bar">
+            <input class="f-text" name="text" maxlength="200" placeholder="e.g. How can we hold AI agents accountable?" aria-label="Your suggestion">
+            <span class="sug-sep" aria-hidden="true"></span>
+            <input class="f-name" name="name" maxlength="40" placeholder="Your name" aria-label="Your name (optional)">
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="sug-send" type="submit" aria-label="Send suggestion"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
         </form>
+        <p class="sug-note">Selected suggestions appear here after review.</p>
         <p class="sug-msg" aria-live="polite"></p>
         <ul class="sug-list" hidden></ul>
       </div>
@@ -416,14 +426,17 @@
 </svg>
       </div>
       <div class="suggest" data-kind="place">
-        <h3>Where should I go next?</h3>
-        <p class="sug-note">Suggest a place. Selected suggestions will appear on the map as open circles.</p>
+        <div class="sug-head"><span class="sug-ico" aria-hidden="true"><i class="fa-regular fa-compass"></i></span><div><p class="sug-kicker">Your turn</p><h3>Where should I go next?</h3></div></div>
         <form class="sug-form" autocomplete="off" novalidate>
-          <input class="f-text" name="text" maxlength="80" placeholder="A city or place" aria-label="A city or place">
-          <input class="f-name" name="name" maxlength="40" placeholder="Your name" aria-label="Your name (optional)">
-          <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit">Send</button>
+          <div class="sug-bar">
+            <input class="f-text" name="text" maxlength="80" placeholder="e.g. Kyoto, Japan" aria-label="Your suggestion">
+            <span class="sug-sep" aria-hidden="true"></span>
+            <input class="f-name" name="name" maxlength="40" placeholder="Your name" aria-label="Your name (optional)">
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="sug-send" type="submit" aria-label="Send suggestion"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
         </form>
+        <p class="sug-note">Selected places appear on the map as open circles.</p>
         <p class="sug-msg" aria-live="polite"></p>
         <p class="sug-places" hidden></p>
       </div>
