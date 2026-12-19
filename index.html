@@ -487,6 +487,23 @@
 
   /* B - quiet dot: icon only, plain text with a thin rule */
   [data-chat=b] .chat-btn{width:46px;height:46px;justify-content:center;padding:0;border-radius:50%;background:#fff;color:#2b3036;border:1px solid var(--c-line);box-shadow:0 8px 20px -12px rgba(26,29,33,.55);}
+  /* Soft glow: a slowly turning copper ring that breathes on arrival, then settles */
+  [data-chat=b] .chat-btn{box-shadow:0 10px 24px -12px rgba(143,91,54,.55);}
+  [data-chat=b] .chat-btn::before{content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none;
+    background:conic-gradient(from 0deg,#8f5b36,#e7c6a6 22%,rgba(243,231,220,.15) 40%,#c48a5c 62%,#f0dcc8 80%,#8f5b36);
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));
+            mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));
+    animation:chatSpin 7s linear infinite,chatSettle 10s ease forwards;}
+  [data-chat=b] .chat-btn::after{content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none;
+    animation:chatBreathe 2.8s cubic-bezier(.3,.6,.3,1) .8s 3 both;}
+  [data-chat=b] .chat-btn:hover::before,[data-chat=b] .chat-btn:focus-visible::before{animation:chatSpin 2.4s linear infinite;opacity:1;}
+  [data-chat=b] .chat-btn:hover::after{animation:chatBreathe 1.8s cubic-bezier(.3,.6,.3,1) 1;}
+  @keyframes chatSpin{to{transform:rotate(360deg);}}
+  @keyframes chatSettle{0%{opacity:0;}8%{opacity:1;}70%{opacity:1;}100%{opacity:.5;}}
+  @keyframes chatBreathe{0%{box-shadow:0 0 0 0 rgba(196,138,92,.36),0 0 14px 2px rgba(196,138,92,.28);}
+    70%{box-shadow:0 0 0 18px rgba(196,138,92,0),0 0 22px 6px rgba(196,138,92,0);}
+    100%{box-shadow:0 0 0 18px rgba(196,138,92,0),0 0 22px 6px rgba(196,138,92,0);}}
+  @media (prefers-reduced-motion:reduce){[data-chat=b] .chat-btn::before,[data-chat=b] .chat-btn::after{animation:none;opacity:.6;}}
   [data-chat=b] .chat-panel{bottom:4.6rem;border:1px solid var(--c-line);border-radius:12px;box-shadow:0 20px 40px -26px rgba(26,29,33,.35);}
   [data-chat=b] .chat-head{border-bottom:1px solid var(--c-line);padding-bottom:.7rem;}
   [data-chat=b] .msg.bot{align-self:flex-start;padding:0 0 0 .75rem;border-left:2px solid var(--c-line);}
