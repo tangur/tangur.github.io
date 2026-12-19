@@ -183,6 +183,8 @@
 .ring-pin{cursor:default;outline:none;}
 .ring-pin .ring{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.75;transition:opacity .15s ease,r .15s ease;}
 .ring-pin:hover .ring,.ring-pin:focus .ring{opacity:1;r:6.5;}
+#chatInput::placeholder{font-size:.86rem;color:#8f959b;}
+@media (max-width:480px){#chatInput::placeholder{font-size:.8rem;}}
 </style>
 </head>
 <body data-chat="b">
@@ -467,7 +469,7 @@
   .chat-btn{will-change:transform;}
   .chat-btn:hover{transform:translateY(-2px);}
   .chat-btn svg{width:18px;height:18px;flex:none;}
-  .chat-panel{position:fixed;z-index:1000;right:1.4rem;bottom:4.9rem;width:340px;max-height:min(480px,calc(100vh - 7rem));background:#fff;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease;}
+  .chat-panel{position:fixed;z-index:1000;right:1.4rem;bottom:4.9rem;width:375px;max-height:min(480px,calc(100vh - 7rem));background:#fff;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease;}
   .chat-panel.open{opacity:1;pointer-events:all;transform:none;}
   .chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;padding:.9rem 1rem .6rem;}
   .chat-head h4{margin:0;font:600 .92rem var(--sans);color:var(--c-ink);}
@@ -528,10 +530,9 @@
     <button class="chat-close" id="chatClose" aria-label="Close chat">&times;</button>
   </div>
   <div class="chat-msgs" id="chatMsgs">
-    <div class="msg bot">Hi! Ask me about Tan's research, publications, teaching or background.</div>
   </div>
   <div class="chat-foot">
-    <input type="text" id="chatInput" placeholder="Ask a question…" aria-label="Your question" maxlength="300"/>
+    <input type="text" id="chatInput" placeholder="What does Tan work on, in plain words?" aria-label="Your question" maxlength="300"/>
     <button id="chatSend">Send</button>
   </div>
 </div>
@@ -551,10 +552,13 @@
   btn.addEventListener('click',()=>{panel.classList.toggle('open');if(panel.classList.contains('open'))setTimeout(()=>input.focus(),220);});
   close.addEventListener('click',()=>panel.classList.remove('open'));
   send.addEventListener('click',go);
+  // Rotating example questions in the empty input; sending an empty box asks the example shown
+  const EX=["What does Tan work on, in plain words?","Can AI agents be trusted on their own?","How can tech make the world fairer?","Why use crypto if you don't trust it?","What can students learn in his classes?","Where has Tan lived and worked?"];
+  let ei=0;setInterval(()=>{if(!panel.classList.contains('open')||input.value)return;ei=(ei+1)%EX.length;input.placeholder=EX[ei];},3800);
   input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go();}});
   function add(t,r){const d=document.createElement('div');d.className='msg '+r;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
   async function go(){
-    const q=input.value.trim();if(!q)return;
+    const q=input.value.trim()||input.placeholder;if(!q)return;
     input.value='';send.disabled=true;input.disabled=true;
     add(q,'user');
     const prior=hist.slice(-8);
