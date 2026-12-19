@@ -144,7 +144,7 @@
 .strip button{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;height:100%;border-radius:14px;overflow:hidden;cursor:pointer;background:#2b3036;}
 .strip button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 .strip img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) brightness(.72) contrast(.95);transform:scale(1.04);transition:filter .55s ease,transform .8s ease;}
-.strip li.on img{filter:grayscale(.15) brightness(.9) contrast(1);transform:scale(1);}
+.strip li.lit img{filter:grayscale(.15) brightness(.9) contrast(1);transform:scale(1);}
 .strip .cap{position:absolute;left:0;right:0;bottom:0;padding:1.4rem .9rem .7rem;background:linear-gradient(transparent,rgba(30,33,37,.78));color:#f1efec;font-size:.8rem;line-height:1.35;opacity:0;transform:translateY(6px);transition:opacity .4s ease .15s,transform .4s ease .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .strip .cap b{display:block;font-family:var(--mono);font-weight:400;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#d9b89c;margin-bottom:.15rem;}
 .strip li.on .cap{opacity:1;transform:none;}
@@ -364,9 +364,9 @@
     <section id="talks" aria-labelledby="talks-h">
       <h2 class="lbl" id="talks-h">Talks &amp; events</h2>
       <ul class="strip">
-        <li class="on"><button type="button" aria-pressed="true" aria-label="Moderating a panel at the INATBA Academic and R&amp;D Forum, Darmstadt, 2024"><img src="assets/moments/inatba.jpg" alt="Tan Gürpinar moderating a panel on stage at the INATBA Blockchain Horizons forum" style="object-position:72% 55%" loading="lazy"><span class="cap"><b>Moderator</b>INATBA Academic &amp; R&amp;D Forum · Darmstadt · 2024</span></button></li>
+        <li class="on"><button type="button" aria-pressed="true" aria-label="Moderating a panel at the INATBA Academic and R&amp;D Forum, Darmstadt, 2024"><img src="assets/moments/inatba.jpg" alt="Tan Gürpinar moderating a panel on stage at the INATBA Blockchain Horizons forum" style="object-position:72% 88%" loading="lazy"><span class="cap"><b>Moderator</b>INATBA Academic &amp; R&amp;D Forum · Darmstadt · 2024</span></button></li>
         <li><button type="button" aria-pressed="false" aria-label="Moderating the digital assets panel at the G.A.M.E. Forum, Quinnipiac"><img src="assets/moments/game-forum.jpg" alt="Tan Gürpinar at the podium moderating a panel at the G.A.M.E. Forum" style="object-position:18% 30%" loading="lazy"><span class="cap"><b>Panel moderator</b>G.A.M.E. Forum · Digital assets · Quinnipiac</span></button></li>
-        <li><button type="button" aria-pressed="false" aria-label="Speaking at Quinnipiac Lifelong Learning, 2025"><img src="assets/moments/lifelong-learning.jpg" alt="Tan Gürpinar speaking to a group of professionals" style="object-position:66% 30%" loading="lazy"><span class="cap"><b>Executive education</b>Quinnipiac Lifelong Learning · 2025</span></button></li>
+        <li><button type="button" aria-pressed="false" aria-label="Speaking at Quinnipiac Lifelong Learning, 2025"><img src="assets/moments/lifelong-learning.jpg" alt="Tan Gürpinar speaking to a group of professionals" style="object-position:66% 6%" loading="lazy"><span class="cap"><b>Executive education</b>Quinnipiac Lifelong Learning · 2025</span></button></li>
       </ul>
     </section>
 
@@ -505,7 +505,10 @@ addEventListener('wheel',function(e){
 </script>
 <script>
 (function(){var items=document.querySelectorAll('.strip li');
-function pick(li){items.forEach(function(x){var on=x===li;x.classList.toggle('on',on);x.querySelector('button').setAttribute('aria-pressed',on);});}
+function pick(li){items.forEach(function(x){var on=x===li;x.classList.toggle('on',on);x.classList.toggle('lit',on);x.querySelector('button').setAttribute('aria-pressed',on);});}
+var strip=document.querySelector('.strip');
+if(strip){strip.addEventListener('mouseleave',function(){items.forEach(function(x){x.classList.remove('lit');});});
+strip.addEventListener('focusout',function(e){if(!strip.contains(e.relatedTarget))items.forEach(function(x){x.classList.remove('lit');});});}
 items.forEach(function(li){var b=li.querySelector('button');
   li.addEventListener('mouseenter',function(){pick(li);});
   b.addEventListener('focus',function(){pick(li);});
