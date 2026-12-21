@@ -1,0 +1,15 @@
+# Tan Gürpinar, Ph.D. — personal academic website
+# Everyone is welcome, including AI search and assistant bots that cite this page.
+
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://tangur.github.io/sitemap.xml
